@@ -1,0 +1,886 @@
+/* ==========================================================
+   Palet warna: diambil dari logo Lattea dan warna produknya
+   ========================================================== */
+:root {
+  /* Logo (diambil langsung dari file logo asli) */
+  --green: #2e7d32;
+  --green-dark: #0a6534;
+  --green-soft: #eef6e2;
+  --lime: #a7ce38;
+  --leaf: #6fa041;
+  --leaf-soft: #bed971;
+
+  /* Produk */
+  --coffee: #4a3226;
+  --coffee-soft: #ecdccb;
+  --caramel: #d9a441;
+  --caramel-soft: #f3d9a3;
+  --matcha: #6fa041;
+  --matcha-soft: #dbe8c3;
+  --tea-soft: #f4dfa8;
+  --toast-soft: #f1dcb8;
+
+  /* Netral */
+  --ink: #1f2a22;
+  --muted: #5d6b62;
+  --line: #d8e3d2;
+  --white: #ffffff;
+
+  --head: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --body: "Figtree", "Segoe UI", system-ui, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scrollbar-gutter: stable;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  font: 400 1rem/1.6 var(--body);
+  color: var(--ink);
+  background: var(--white);
+}
+
+main {
+  flex: 1 0 auto;
+}
+
+/* Atribut hidden harus selalu menyembunyikan elemen, walau elemen punya display flex/grid */
+[hidden] {
+  display: none !important;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: var(--green);
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--head);
+  line-height: 1.15;
+  margin: 0 0 0.6rem;
+  color: var(--green-dark);
+}
+
+h1 {
+  font-size: clamp(2rem, 5vw, 3.4rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+h2 {
+  font-size: clamp(1.4rem, 3vw, 2rem);
+}
+
+h3 {
+  font-size: 1.1rem;
+}
+
+p {
+  margin: 0 0 1rem;
+  max-width: 68ch;
+}
+
+.wrap {
+  width: min(1120px, 100% - 2rem);
+  margin-inline: auto;
+}
+
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.skip {
+  position: absolute;
+  left: -999px;
+}
+
+.skip:focus {
+  left: 1rem;
+  top: 1rem;
+  background: var(--white);
+  padding: 0.5rem;
+  z-index: 99;
+}
+
+:focus-visible {
+  outline: 3px solid var(--caramel);
+  outline-offset: 2px;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+/* ---------- Navigasi ---------- */
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--white);
+  border-bottom: 1px solid var(--line);
+}
+
+.nav-in {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 64px;
+}
+
+.brand img {
+  height: 28px;
+  width: auto;
+}
+
+.logo-full {
+  width: 200px;
+  height: auto;
+  margin-bottom: 1rem;
+}
+
+.brand {
+  display: flex;
+  gap: 0.4rem;
+  align-items: center;
+  font: 700 1.4rem var(--head);
+  color: var(--green);
+  text-decoration: none;
+}
+
+.menu {
+  display: flex;
+  gap: 0.25rem;
+}
+
+.menu a {
+  padding: 0.5rem 0.8rem;
+  border-radius: 999px;
+  text-decoration: none;
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.menu a:hover {
+  background: var(--green-soft);
+}
+
+.menu a.on {
+  background: var(--green);
+  color: var(--white);
+}
+
+.burger {
+  display: none;
+  background: none;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 0.4rem 0.9rem;
+  font: inherit;
+  color: var(--green-dark);
+  cursor: pointer;
+}
+
+/* ---------- Tombol ---------- */
+.btn {
+  display: inline-block;
+  padding: 0.7rem 1.3rem;
+  border-radius: 999px;
+  border: 2px solid var(--green);
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  background: none;
+  color: var(--green);
+  margin: 0 0.5rem 0.5rem 0;
+}
+
+.btn-primary {
+  background: var(--green);
+  color: var(--white);
+}
+
+.btn-primary:hover {
+  background: var(--green-dark);
+  border-color: var(--green-dark);
+}
+
+.btn-ghost:hover {
+  background: var(--green-soft);
+}
+
+.btn-sm {
+  padding: 0.35rem 0.9rem;
+  font-size: 0.9rem;
+  margin: 0;
+}
+
+.btns {
+  margin-top: 1.4rem;
+}
+
+/* ---------- Hero ---------- */
+.hero {
+  background: var(--green-soft);
+  padding: clamp(2rem, 6vw, 4.5rem) 0;
+}
+
+.hero-in {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 2.5rem;
+  align-items: center;
+}
+
+.hero-copy p {
+  font-size: 1.15rem;
+}
+
+/* Papan harga: meniru menu akrilik di kedai */
+.board {
+  background: var(--coffee);
+  color: var(--white);
+  border-radius: 6px 28px 6px 28px;
+  padding: 1.6rem 1.8rem;
+  box-shadow: 8px 8px 0 var(--lime);
+}
+
+.board h2 {
+  color: var(--caramel);
+  margin-bottom: 0.2rem;
+}
+
+.board .muted {
+  color: var(--coffee-soft);
+  margin-bottom: 1rem;
+}
+
+.board ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.board li {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  padding: 0.35rem 0;
+  font-size: 1.05rem;
+}
+
+.board li i {
+  flex: 1;
+  border-bottom: 2px dotted #8a6b57;
+  transform: translateY(-4px);
+}
+
+.board b {
+  font-family: var(--head);
+  color: var(--caramel-soft);
+}
+
+/* ---------- Seksi dan grid ---------- */
+.sec {
+  padding: clamp(2rem, 5vw, 3.5rem) 0;
+}
+
+.sec.alt {
+  background: var(--green-soft);
+}
+
+.lead {
+  color: var(--muted);
+}
+
+.grid {
+  display: grid;
+  gap: 1.2rem;
+}
+
+.g2 {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.g3 {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.g4 {
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+}
+
+.two {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2.5rem;
+  align-items: start;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  overflow: hidden;
+  text-decoration: none;
+  color: inherit;
+  background: var(--white);
+}
+
+a.card:hover {
+  border-color: var(--green);
+}
+
+.card-b {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 1rem;
+}
+
+.card-b .badge {
+  align-self: flex-start;
+}
+
+.card .btn-sm {
+  margin-top: auto;
+  align-self: flex-start;
+}
+
+.card-b h3 {
+  margin-bottom: 0.3rem;
+}
+
+.thumb {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.price {
+  font: 700 1.05rem var(--head);
+  color: var(--green);
+  margin: 0 0 0.5rem;
+}
+
+.badge {
+  display: inline-block;
+  font-size: 0.85rem;
+  font-weight: 700;
+  padding: 0.1rem 0.7rem;
+  border-radius: 999px;
+  margin: 0 0 0.6rem;
+  background: var(--caramel-soft);
+  color: var(--coffee);
+}
+
+.badge.ok {
+  background: var(--matcha-soft);
+  color: var(--green-dark);
+}
+
+.badge.no {
+  background: #f6ddd3;
+  color: #8a2d12;
+}
+
+.note {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 1.2rem 1.4rem;
+}
+
+.note.info-n {
+  border-left: 6px solid var(--caramel);
+}
+
+.combo {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.2rem;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--caramel);
+  color: var(--coffee);
+  padding: 1.1rem 1.5rem;
+  border-radius: 999px;
+  text-decoration: none;
+}
+
+.combo strong {
+  font: 700 1.2rem var(--head);
+}
+
+.empty {
+  padding: 1rem 1.2rem;
+  border-left: 5px solid var(--caramel);
+  background: var(--green-soft);
+}
+
+.ticks {
+  padding-left: 1.2rem;
+}
+
+.ticks li {
+  margin-bottom: 0.4rem;
+}
+
+/* ---------- Placeholder gambar (warna mengikuti produk) ---------- */
+.ph {
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, var(--green-soft), var(--matcha-soft));
+  color: var(--green-dark);
+  font: 700 3rem var(--head);
+}
+
+.ph-coffee {
+  background: var(--coffee-soft);
+  color: var(--coffee);
+}
+
+.ph-non-coffee {
+  background: var(--matcha-soft);
+  color: var(--green-dark);
+}
+
+.ph-tea {
+  background: var(--tea-soft);
+  color: #7a5412;
+}
+
+.ph-toast {
+  background: var(--toast-soft);
+  color: #7a4a1c;
+}
+
+.ph-combo {
+  background: var(--caramel-soft);
+  color: var(--coffee);
+}
+
+.ph-hero {
+  aspect-ratio: 4 / 3;
+  border-radius: 6px 28px 6px 28px;
+  font-size: 6rem;
+}
+
+.hero-img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 6px 28px 6px 28px;
+  font-size: 7rem;
+}
+
+.gal img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 14px;
+}
+
+/* ---------- Katalog ---------- */
+.search {
+  width: 100%;
+  max-width: 420px;
+  padding: 0.7rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font: inherit;
+  margin: 0.4rem 0 1rem;
+}
+
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1.4rem;
+}
+
+.tab {
+  border: 1px solid var(--line);
+  background: var(--white);
+  border-radius: 999px;
+  padding: 0.55rem 1.1rem;
+  font: 500 1rem var(--body);
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.tab.on {
+  background: var(--green);
+  border-color: var(--green);
+  color: var(--white);
+}
+
+/* ---------- Detail produk ---------- */
+.crumb {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.5rem;
+  font-size: 0.95rem;
+  color: var(--muted);
+  margin-bottom: 1.2rem;
+}
+
+.crumb a {
+  text-decoration: none;
+}
+
+.crumb a:hover {
+  text-decoration: underline;
+}
+
+.crumb span {
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.detail {
+  margin-bottom: 2.5rem;
+}
+
+.sizes {
+  border: 0;
+  padding: 0;
+  margin: 1rem 0;
+}
+
+.sizes legend {
+  font-weight: 700;
+  margin-bottom: 0.4rem;
+}
+
+.size {
+  position: relative;
+  display: inline-block;
+  margin: 0 0.5rem 0.5rem 0;
+}
+
+.size input {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.size span {
+  display: inline-block;
+  padding: 0.5rem 1rem;
+  border: 2px solid var(--line);
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.size input:checked + span {
+  border-color: var(--green);
+  background: var(--green-soft);
+  font-weight: 700;
+}
+
+.size input:focus-visible + span {
+  outline: 3px solid var(--caramel);
+}
+
+.qty {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin-bottom: 1.2rem;
+}
+
+.qty button {
+  width: 2.2rem;
+  height: 2.2rem;
+  border-radius: 50%;
+  border: 1px solid var(--green);
+  background: var(--white);
+  color: var(--green-dark);
+  font-size: 1.2rem;
+  cursor: pointer;
+}
+
+.qty output {
+  min-width: 1.5rem;
+  text-align: center;
+  font-weight: 700;
+}
+
+.qty strong {
+  margin-left: auto;
+  font: 700 1.3rem var(--head);
+  color: var(--green);
+}
+
+/* ---------- Info, form, peta ---------- */
+.info {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 0.5rem 1.2rem;
+  margin: 0 0 1.2rem;
+}
+
+.info dt {
+  font-weight: 700;
+  color: var(--green-dark);
+}
+
+.info dd {
+  margin: 0;
+}
+
+.info a {
+  color: var(--ink);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.info a:hover {
+  color: var(--green);
+}
+
+.form label {
+  display: block;
+  font-weight: 700;
+  margin: 0.8rem 0 0.25rem;
+}
+
+.form input,
+.form textarea {
+  width: 100%;
+  padding: 0.65rem 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  font: inherit;
+}
+
+.form .btn {
+  margin-top: 1rem;
+}
+
+.map {
+  width: 100%;
+  height: 320px;
+  border: 0;
+  border-radius: 14px;
+}
+
+.map.wide {
+  margin-top: 2rem;
+}
+
+/* ---------- Footer ---------- */
+.foot {
+  background: var(--coffee);
+  color: var(--coffee-soft);
+  padding: 2.5rem 0;
+  margin-top: 2rem;
+  flex-shrink: 0;
+}
+
+.foot-in {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.5rem 2.5rem;
+  align-items: start;
+}
+
+.foot-col {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.foot-h {
+  margin: 0;
+  color: var(--white);
+  font: 700 1.1rem/1.4 var(--head);
+}
+
+.foot-col p,
+.foot-links {
+  margin: 0;
+  padding: 0;
+  line-height: 1.6;
+}
+
+.foot-links {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  list-style: none;
+}
+
+.foot a {
+  color: var(--caramel);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.foot a:hover {
+  color: var(--caramel-soft);
+}
+
+.foot-bottom {
+  margin-top: 2rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid rgba(236, 220, 203, 0.25);
+  text-align: center;
+}
+
+.foot-bottom small {
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+/* ---------- Responsif ---------- */
+@media (max-width: 900px) {
+  .g3 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .hero-in,
+  .two {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 860px) {
+  .burger {
+    display: block;
+  }
+
+  .menu {
+    display: none;
+    position: absolute;
+    top: 64px;
+    left: 0;
+    width: 100%;
+    flex-direction: column;
+    gap: 0;
+    padding: 0.5rem 1rem 1rem;
+    background: var(--white);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .menu.open {
+    display: flex;
+  }
+
+  .menu a {
+    padding: 0.8rem 1rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .search {
+    max-width: none;
+  }
+
+  /* Tab kategori bisa digeser ke samping */
+  .tabs {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    margin-inline: -1rem;
+    padding: 0 1rem 0.5rem;
+    scrollbar-width: none;
+  }
+
+  .tab {
+    flex: 0 0 auto;
+    white-space: nowrap;
+  }
+
+  .g4 {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.8rem;
+  }
+
+  .card-b {
+    padding: 0.75rem;
+  }
+
+  .card-b h3 {
+    font-size: 1rem;
+  }
+
+  .price {
+    font-size: 0.95rem;
+  }
+
+  .detail .btn {
+    display: block;
+    width: 100%;
+    margin-right: 0;
+    text-align: center;
+  }
+
+  .hero-img {
+    aspect-ratio: 4 / 3;
+  }
+
+  .foot-in {
+    grid-template-columns: 1fr;
+    text-align: left;
+  }
+
+  .foot a {
+    display: inline-block;
+    padding: 0.3rem 0;
+  }
+
+  .g2,
+  .g3 {
+    grid-template-columns: 1fr;
+  }
+
+  .combo {
+    border-radius: 20px;
+  }
+
+  .info {
+    grid-template-columns: 1fr;
+  }
+
+  .info dd {
+    margin-bottom: 0.5rem;
+  }
+}
+
+@media (max-width: 360px) {
+  .g4 {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
