@@ -63,10 +63,10 @@ INSERT INTO products (category_id,name,description,price_reg,price_large,image,i
 (4,'Toast Strawberry','Roti bakar homemade dengan selai stroberi.',12000,NULL,'toast-strawberry.jpg',1,0),
 (4,'Toast Blueberry','Roti bakar homemade dengan selai blueberry.',12000,NULL,'toast-blueberry.jpg',1,0),
 (4,'Toast Butter Cream','Roti bakar homemade dengan butter cream yang lembut.',14000,NULL,'toast-butter-cream.jpg',1,0),
-(4,'Toast Spesial Keju','Roti bakar homemade dengan keju yang melimpah.',15000,NULL,'toast-spesial-keju.jpg',1,0),
-(4,'Toast Karamel','Roti bakar homemade dengan saus karamel.',12000,NULL,'toast-karamel.jpg',1,0),
-(5,'Paket Combo Coffee + Toast','Reg coffee + toast. Pilih topping: chocolate, white choco, kaya, atau strawberry.',25000,NULL,'combo-coffee-toast.jpg',1,0),
-(5,'Paket Combo Matcha + Toast','Reg matcha + toast. Pilih topping: chocolate, white choco, kaya, atau strawberry.',25000,NULL,'combo-matcha-toast.jpg',1,0);
+(4,'Toast Spesial Keju','Roti bakar homemade dengan keju yang melimpah.',15000,NULL,'toast-special-keju.jpg',1,0),
+(4,'Toast Karamel','Roti bakar homemade dengan saus karamel.',12000,NULL,'toast-caramel.jpg',1,0),
+(5,'Paket Combo Coffee + Toast','Reg coffee + toast. Pilih topping: chocolate, white choco, kaya, atau strawberry.',25000,NULL,'combo-reg-coffee.jpg',1,0),
+(5,'Paket Combo Matcha + Toast','Reg matcha + toast. Pilih topping: chocolate, white choco, kaya, atau strawberry.',25000,NULL,'combo-matcha.jpg',1,0);
 
 INSERT INTO promos (type,title,description,price) VALUES
 ('combo','Paket Combo Coffee + Toast','Reg coffee dan toast pilihan topping chocolate, white choco, kaya, atau strawberry.',25000),
