@@ -257,6 +257,14 @@ p {
 }
 
 /* Papan harga: meniru menu akrilik di kedai */
+.foto-kedai {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  object-position: 70% center;
+  border-radius: 6px 28px 6px 28px;
+}
+
 .board {
   background: var(--coffee);
   color: var(--white);

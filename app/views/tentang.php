@@ -15,7 +15,7 @@
       <p>Pelanggan kami adalah masyarakat umum, pelajar, dan mahasiswa di Salatiga. Kamu bisa makan di tempat, bawa pulang, atau pesan antar lewat ShopeeFood.</p>
       <a class="btn btn-primary" href="<?= url('katalog') ?>">Lihat katalog</a>
     </div>
-    <div class="ph ph-hero" role="img" aria-label="Foto kedai Lattea Coffee (ganti dengan foto ruko)"><span>L</span></div>
+    <img class="ph-hero" src="<?= asset('img/ruko.jpg') ?>" alt="Foto kedai Lattea Coffee" style="width: 100%; height: auto; border-radius: 16px; object-fit: cover;">
   </div>
 </section>
 <section class="sec alt">
